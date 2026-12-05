@@ -46,6 +46,10 @@ defaults:
 
 magnet: {lambda: 0.5}
 
+# Lücken (05.12.2026, Greta): eine fehlende Angabe zählt mit dem mittleren Abstand dieser Facette im Datensatz,
+# gewichtet mit 0,5 (0 = alte Regel „Lücke zählt nicht“, 1 = voll). Sonst wirken lückenhafte Einträge zu ähnlich.
+missing: {mode: expected, weight: 0.5}
+
 serendipity:
   detour_share: 0.10
   max_share: 0.30

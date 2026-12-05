@@ -51,6 +51,7 @@
     const groups = (kb.schema && kb.schema.groups) || null;
     const CAP = Math.max(items.length, (opts && opts.capacity) || items.length);
     const F = facets.length;
+    const MISS = kb.missingWeight || 0;   // Lücken zählen mit dem Erwartungswert der Facette (Schema "missing", Kern)
     // Facetten-Distanzen δ_f (symmetrisch), NaN = fehlt bei einem der beiden
     const M = facets.map(() => new Float32Array(CAP * CAP).fill(NaN));
     let n = 0;
@@ -120,7 +121,7 @@
         const i = idx[a];
         for (let b = a + 1; b < m; b++) {
           const j = idx[b]; let num = 0, den = 0;
-          for (let q = 0; q < F; q++) { const d = M[q][i * CAP + j]; if (d === d) { num += sh.w[q] * d; den += sh.w[q]; } }
+          for (let q = 0; q < F; q++) { const d = M[q][i * CAP + j]; if (d === d) { num += sh.w[q] * d; den += sh.w[q]; } else if (MISS > 0) { num += MISS * sh.w[q] * facets[q].expected; den += MISS * sh.w[q]; } }
           for (let v = 0; v < sh.virt.length; v++) { num += sh.virt[v].w * Math.abs(sat[v][a] - sat[v][b]); den += sh.virt[v].w; }
           const d = den > 0 ? num / den : 1;
           D[a * m + b] = d; D[b * m + a] = d;

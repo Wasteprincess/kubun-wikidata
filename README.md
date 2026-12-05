@@ -64,17 +64,17 @@ Alle Gewichte sind vorläufige Startwerte (05.12.2026) und noch nicht kuratiert.
 
 ## Befunde
 
-**Lückenhafte Einträge wirken näher (05.12.2026, Beispieldaten).** Fehlende Angaben zählen nach Konzept 3.1 weder für
-noch gegen die Nähe. Bei Wikidata ist die Abdeckung je Merkmal sehr unterschiedlich, das verzerrt: Zu Portal 2 liegt
-Team Fortress 2 (Abdeckung 0,65, d = 0,190) vor Portal (Abdeckung 0,79, d = 0,234), weil Portal mehr Angaben hat, an
-denen es sich unterscheiden kann. Mit Schrumpfen nach Abdeckung (d' = c · d + (1 − c) · 0,5) wäre Portal wieder vorn
-(0,289 gegen 0,298). Nicht umgesetzt; Entscheidung offen. Ein Test hält den Stand fest.
+**Lückenhafte Einträge wirkten näher (05.12.2026, behoben).** Nach der alten Regel (Konzept 3.1) zählten fehlende
+Angaben weder für noch gegen die Nähe. Zu Portal 2 lag dadurch Team Fortress 2 (Abdeckung 0,65, d = 0,190) vor Portal
+(Abdeckung 0,79, d = 0,234). Neue Regel, von Greta freigegeben: eine Lücke zählt mit dem mittleren Abstand dieser
+Facette im Datensatz, gewichtet mit κ = 0,5 (`missing: {mode: expected, weight: 0.5}` im Schema). Jetzt liegt Portal
+vorn (0,304 gegen 0,334). Kern und Welt rechnen gleich; ohne den Schlüssel gilt die alte Regel (Filme im Demonstrator).
 
 **Seltenheitsgewicht bei Listen.** „Einzelspieler“ kommt fast überall vor und zählt durch ln(N/n) kaum noch; fehlt dem
 Kandidaten dafür „Mehrspieler“, wiegt das schwer (Spielmodus Portal 2 → Portal: δ = 0,96).
 
-**Erhalt der Reihenfolge (Beispieldaten, 32 Spiele, ohne Gewichte):** Trefferquote 4 nächste 0,32 bis 0,47,
-8 nächste 0,41 bis 0,47, Spearman 0,32 bis 0,36, keine Überlappungen. Messung mit echten Wikidata-Daten steht aus.
+**Erhalt der Reihenfolge (Beispieldaten, 32 Spiele, ohne Gewichte, mit Lückenregel):** Trefferquote 4 nächste 0,27,
+8 nächste 0,41, Spearman 0,27, keine Überlappungen. Messung mit echten Wikidata-Daten steht aus.
 
 ## Anreichern (nächste Ausbaustufe)
 

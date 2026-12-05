@@ -3,7 +3,10 @@
  * Vorgänger: Re-Implementierung nach R. Martin, Masterarbeit KIT 2019, Kap. 3.3.
  *
  *  - Gower-Mittel über die Facetten, die bei beiden Einträgen belegt sind (Gower 1971)
- *  - fehlende Werte fallen aus Zähler und Nenner; Abdeckung c(a, b) zeigt, wie viel Gewicht verglichen wurde
+ *  - fehlende Werte fallen aus Zähler und Nenner; Abdeckung c(a, b) zeigt, wie viel Gewicht verglichen wurde.
+ *    Schema "missing: {mode: expected, weight: κ}" (05.12.2026, Greta): eine Lücke zählt stattdessen mit dem
+ *    mittleren Abstand der Facette im Datensatz, gewichtet mit κ (0 = alte Regel, 1 = voll). Sonst wirken
+ *    lückenhafte Einträge ähnlicher, als sie sind (Befund kubun-wikidata, Portal 2 / Team Fortress 2).
  *  - Zahlen und Daten: 1 − e^(−|a − b| / τ) statt Min-Max
  *  - Listen: gerichteter Tversky-Index (Tversky 1977), Zentrum als Bezugspunkt, Seltenheitsgewicht ln(N / n_x)
  *  - Karte: symmetrische Fassung ½ · (d(a → b) + d(b → a))
@@ -195,18 +198,33 @@
       return 1;
     }
 
+    // Lücken (Schema "missing"): mittlerer symmetrischer Abstand je Facette über Paare mit beiden Werten.
+    // Bei vielen Einträgen eine feste Stichprobe (deterministisch), damit der Aufbau schnell bleibt.
+    const MISS = schema.missing && schema.missing.mode === 'expected' ? Math.min(1, Math.max(0, schema.missing.weight != null ? +schema.missing.weight : 0.5)) : 0;
+    if (MISS > 0) {
+      let seed = 12345; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+      for (const f of facets) {
+        const have = items.filter(it => !isMissing(f, it[f.key])); let s = 0, n = 0;
+        const pairs = have.length * (have.length - 1) / 2, cap = 20000;
+        const take = (a, b) => { let d = facetDelta(f, a[f.key], b[f.key]); if (f.type === 'links' || f.type === 'kubunlink') d = 0.5 * (d + facetDelta(f, b[f.key], a[f.key])); s += Math.min(1, Math.max(0, d)); n++; };
+        if (pairs <= cap) { for (let i = 0; i < have.length; i++) for (let j = i + 1; j < have.length; j++) take(have[i], have[j]); }
+        else for (let k = 0; k < cap; k++) { const i = Math.floor(rnd() * have.length); let j = Math.floor(rnd() * (have.length - 1)); if (j >= i) j++; take(have[i], have[j]); }
+        f.expected = n ? s / n : 0.5;
+      }
+    }
+
     // Gower-Mittel. dir: 'ab' (gerichtet, Zentrum a), 'sym' (Mittel beider Richtungen, für die Karte)
     function gower(a, b, dir) {
-      let num = 0, den = 0; const parts = {};
+      let num = 0, den = 0, lnum = 0, lden = 0; const parts = {};
       for (const f of facets) {
         const va = a[f.key], vb = b[f.key];
-        if (isMissing(f, va) || isMissing(f, vb)) { parts[f.key] = null; continue; }
+        if (isMissing(f, va) || isMissing(f, vb)) { parts[f.key] = null; if (MISS > 0) { lnum += MISS * f.w * f.expected; lden += MISS * f.w; } continue; }
         let d = facetDelta(f, va, vb);
         if (dir === 'sym' && (f.type === 'links' || f.type === 'kubunlink')) d = 0.5 * (d + facetDelta(f, vb, va));
         d = Math.min(1, Math.max(0, d));
         parts[f.key] = d; num += f.w * d; den += f.w;
       }
-      const dist = den > 0 ? num / den : 1;
+      const dist = den + lden > 0 ? (num + lnum) / (den + lden) : 1;
       // Anteil jeder Facette an der Nähe: w_f · (1 − δ_f) / Σ w · (1 − δ)
       let close = 0; const contrib = {};
       for (const f of facets) if (parts[f.key] != null) close += f.w * (1 - parts[f.key]);
@@ -454,7 +472,7 @@
     }
 
     return {
-      version: VERSION, items, schema, facets, comparable: facets, weightTotal: W_ALL, lambda: LAMBDA,
+      version: VERSION, items, schema, facets, comparable: facets, weightTotal: W_ALL, lambda: LAMBDA, missingWeight: MISS,
       isMissing: (key, v) => { const p = propOf(key); return p ? isMissing(p, v) : true; },
       facetDelta, distance, distanceSym, satisfaction, condMet, magnetTerm, magnetPull, neighbours, tauOf,
       explain, skeleton, softPairs, curate, adventure, serendipity: SER, strongFacets, findDetours, signposts

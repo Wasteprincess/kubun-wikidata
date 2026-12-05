@@ -133,13 +133,26 @@ test('Gewicht formt die Welt: Roguelike ★★★ holt Roguelikes näher ans Zen
   assert.ok(after > before, `vorher ${before}, nachher ${after}`);
 });
 
-// Befund 05.12.2026 (README, „Befunde“): fehlende Angaben zählen weder für noch gegen die Nähe (Konzept 3.1).
-// Team Fortress 2 hat weniger Angaben als Portal und landet bei Portal 2 deshalb vor Portal. Der Test hält den Stand
-// fest; ändert sich die Regel (z. B. Schrumpfen nach Abdeckung), muss er bewusst angepasst werden.
-test('Befund: lückenhafter Eintrag wirkt näher (Team Fortress 2 vor Portal bei Portal 2)', () => {
-  const kb = KubunCore.createKubun(DEMO.items, SCHEMA);
+// Befund 05.12.2026: ohne Lückenregel landete Team Fortress 2 (weniger Angaben) bei Portal 2 vor Portal.
+// Seit der Lückenregel (Schema "missing", κ = 0,5) liegt Portal vorn; ohne die Regel bleibt der alte Stand.
+test('Lücken zählen mit dem Erwartungswert: Portal vor Team Fortress 2, ohne Regel umgekehrt', () => {
   const c = DEMO.items.find(i => i.title === 'Portal 2');
-  const tf2 = kb.distance(c, DEMO.items.find(i => i.title === 'Team Fortress 2'));
-  const portal = kb.distance(c, DEMO.items.find(i => i.title === 'Portal'));
-  assert.ok(tf2.d < portal.d && tf2.coverage < portal.coverage, `TF2 ${tf2.d.toFixed(3)} (Abdeckung ${tf2.coverage.toFixed(2)}), Portal ${portal.d.toFixed(3)} (${portal.coverage.toFixed(2)})`);
+  const tf2 = DEMO.items.find(i => i.title === 'Team Fortress 2'), portal = DEMO.items.find(i => i.title === 'Portal');
+  const kb = KubunCore.createKubun(DEMO.items, SCHEMA);
+  assert.equal(kb.missingWeight, 0.5);
+  assert.ok(kb.distance(c, portal).d < kb.distance(c, tf2).d, 'mit Lückenregel');
+  assert.equal(kb.neighbours(c, [], { k: 1 })[0].item.title, 'Portal');
+  const old = KubunCore.createKubun(DEMO.items, Object.assign({}, SCHEMA, { missing: null }));
+  assert.equal(old.missingWeight, 0);
+  assert.ok(old.distance(c, tf2).d < old.distance(c, portal).d, 'alte Regel');
+  // Abdeckung meint weiter nur echte Angaben
+  assert.ok(Math.abs(kb.distance(c, tf2).coverage - old.distance(c, tf2).coverage) < 1e-12);
+});
+
+test('Welt rechnet Lücken wie der Kern: Kartenabstand folgt der Kernreihenfolge', () => {
+  const kb = KubunCore.createKubun(DEMO.items, SCHEMA);
+  const world = KubunWorld.createWorld(kb, DEMO.items);
+  const ids = DEMO.items.map((_, i) => i), m = ids.length, { D } = world.distances(ids, [], 0);
+  for (let a = 0; a < m; a += 5) for (let b = a + 1; b < m; b += 3)
+    assert.ok(Math.abs(D[a * m + b] - kb.distanceSym(DEMO.items[a], DEMO.items[b]).d) < 1e-5, `${a},${b}`);
 });

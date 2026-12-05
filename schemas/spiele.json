@@ -68,6 +68,10 @@
  "magnet": {
   "lambda": 0.5
  },
+ "missing": {
+  "mode": "expected",
+  "weight": 0.5
+ },
  "serendipity": {
   "detour_share": 0.1,
   "max_share": 0.3,
