@@ -97,12 +97,14 @@ test('load(): ganzer Ablauf gegen ein nachgebautes Wikidata, ohne Netz', async (
   assert.equal(steps.at(-1)[1], steps.at(-1)[2], 'Fortschritt endet bei 100 %');
 });
 
-test('load(): überlastetes Wikidata (429) wird zweimal erneut versucht, dann Fehler mit Klartext', async () => {
-  let n = 0;
-  const fake = async () => { n++; return { ok: false, status: 429 }; };
-  const t0 = Date.now();
-  await assert.rejects(WD.sparql('SELECT * {}', fake), /überlastet/);
-  assert.equal(n, 3); assert.ok(Date.now() - t0 >= 4000);
+test('sparql(): 429 und Netzfehler werden mit Pausen wiederholt, danach Fehler mit Klartext', async () => {
+  let n = 0; const waited = [];
+  const fake = async () => { n++; if (n % 2) throw new TypeError('Failed to fetch'); return { ok: false, status: 429, headers: { get: () => null } }; };
+  await assert.rejects(WD.sparql('SELECT * {}', fake, ms => waited.push(ms), [1, 2, 3]), /überlastet/);
+  assert.equal(n, 4); assert.deepEqual(waited, [1, 2, 3]);
+  let m = 0; const ok = async () => (++m < 3 ? Promise.reject(new TypeError('Failed to fetch')) : { ok: true, json: async () => ({ fine: 1 }) });
+  assert.deepEqual(await WD.sparql('x', ok, null, [1, 1, 1]), { fine: 1 });
+  await assert.rejects(WD.sparql('x', async () => ({ ok: false, status: 400 }), null, [1]), /400/);
 });
 
 test('Welt aus Beispieldaten: Gleichgewicht ohne Überlappung, Reihenfolge nach Ähnlichkeit gemessen', () => {

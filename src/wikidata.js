@@ -130,15 +130,24 @@
   }
 
   // ---------- Laden im Browser ----------
-  async function sparql(query, fetchImpl) {
+  // Wikidata begrenzt die Rechenzeit je Nutzer und Minute. Eine abgewiesene Anfrage (429) kommt im Browser oft ohne
+  // CORS-Kopf an und erscheint dann nur als Netzfehler („Failed to fetch“). Beides wird mit wachsenden Pausen wiederholt.
+  const WAITS = [5000, 15000, 30000, 60000];
+  async function sparql(query, fetchImpl, onWait, waits) {
+    waits = waits || WAITS;
     const body = 'format=json&query=' + encodeURIComponent(query);
-    for (let attempt = 0; attempt < 3; attempt++) {
-      const r = await fetchImpl(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/sparql-results+json' }, body });
-      if (r.ok) return r.json();
-      if (r.status === 429 || r.status >= 500) { await new Promise(res => setTimeout(res, 1500 * (attempt + 1))); continue; }
-      throw new Error('Wikidata antwortet mit ' + r.status);
+    for (let attempt = 0; ; attempt++) {
+      let r = null, err = null;
+      try { r = await fetchImpl(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/sparql-results+json' }, body }); }
+      catch (e) { err = e; }
+      if (r && r.ok) return r.json();
+      if (r && !(r.status === 429 || r.status >= 500)) throw new Error('Wikidata antwortet mit ' + r.status);
+      if (attempt >= waits.length) throw new Error('Wikidata ist gerade überlastet, bitte in ein paar Minuten noch einmal versuchen' + (err ? ' (' + err.message + ')' : ''));
+      let ms = waits[attempt];
+      const ra = r && r.headers && r.headers.get && parseInt(r.headers.get('Retry-After'), 10); if (ra > 0) ms = Math.max(ms, ra * 1000);
+      if (onWait) onWait(ms);
+      await new Promise(res => setTimeout(res, ms));
     }
-    throw new Error('Wikidata ist gerade überlastet, bitte gleich noch einmal versuchen');
   }
   async function pool(tasks, n) {
     const out = new Array(tasks.length); let next = 0;
@@ -155,21 +164,23 @@
     const f = o.fetch || (typeof fetch !== 'undefined' ? fetch.bind(globalThis) : null);
     if (!f) throw new Error('kein fetch verfügbar');
     const say = o.progress || (() => {});
+    const wait = ms => say('Wikidata bremst gerade, warte ' + Math.round(ms / 1000) + ' Sekunden', done, total);
+    const q = query => sparql(query, f, wait, o.waits);
     const props = schema.properties.filter(p => p.wd);
     const total = 3 + props.length; let done = 0;
     say('Liste der Spiele', done, total);
-    const items = parseList(await sparql(listQuery(cfg, size * 1.3), f), size); done++;
+    const items = parseList(await q(listQuery(cfg, size * 1.3)), size); done++;
     const qids = items.map(it => it.id);
     // VALUES-Blöcke in Stücken, damit keine Abfrage zu groß wird
     const chunks = []; for (let i = 0; i < qids.length; i += 200) chunks.push(qids.slice(i, i + 200));
     say('Titel', done, total);
-    for (const c of chunks) applyTitles(items, await sparql(titleQuery(c, lang), f)); done++;
+    for (const c of chunks) applyTitles(items, await q(titleQuery(c, lang))); done++;
     say('Bilder', done, total);
-    for (const c of chunks) applyImages(items, await sparql(imageQuery(c), f)); done++;
+    for (const c of chunks) applyImages(items, await q(imageQuery(c))); done++;
     await pool(props.map(p => async () => {
-      for (const c of chunks) applyFacet(items, p, await sparql(facetQuery(c, p.wd, lang), f));
+      for (const c of chunks) applyFacet(items, p, await q(facetQuery(c, p.wd, lang)));
       done++; say(p.label, done, total);
-    }), 3);
+    }), 1);   // nacheinander: schont das Zeitbudget bei Wikidata
     return { items, loadedAt: new Date().toISOString() };
   }
 
