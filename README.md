@@ -35,6 +35,22 @@ Dieses Repo enthält **keine Daten und keine Bilder**.
 
 Lokal: irgendeinen statischen Server im Repo starten (z. B. `python3 -m http.server`) und `index.html` öffnen.
 
+## Bedienung
+
+Eine Oberfläche für alle Kubuns: Sie richtet sich nach dem Schema, nicht nach einer festen Domäne. Die Funktionen
+stammen aus der Vorschau v3 des Demonstrators (Konzept, Abschnitt 14) und sind hier verallgemeinert.
+
+- **Antippen** zeigt, warum ein Eintrag dort liegt; zweimal antippen setzt ihn ins Zentrum.
+- **Sterne** auf einem Merkmal (bis drei) formen die Welt um; Merkmal und Merkmalsgruppe zählen mehr.
+- **Höfe** um das Zentrum umschließen die sehr ähnlichen und die ähnlichen Einträge.
+- **Wegweiser** am Rand zeigen zu Abstechern: Einträge weit draußen, die mit dem Zentrum nur etwas Seltenes teilen.
+  Ihre Zahl steuert der Regler „Abenteuerlust“ unter Daten.
+- **Kompass:** Himmelsrichtungen aus beliebigen Merkmalswerten; die Welt zieht in diese Richtungen.
+- **Mutant** („Portal 2, aber Horror statt Puzzle“) und **Ghost** (ein Spiel, das es nicht gibt): Geänderte und
+  gewählte Merkmale wirken automatisch als Gewicht mit einem Stern. Beide bleiben nur im Browser.
+- **Spur der Welten** oben: zurück zu jeder früheren Welt, gleiche Konfiguration ergibt dieselbe Lage.
+- **Schweben:** Knoten bewegen sich ganz leicht (abschaltbar, aus bei „Bewegung reduzieren“).
+
 ## Aufbau
 
 | Pfad | Inhalt |

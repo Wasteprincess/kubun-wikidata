@@ -40,7 +40,7 @@ let propOf = () => null, EDIT = [];
 boot();
 async function boot() {
   try {
-    SCHEMA = await (await fetch('schemas/spiele.json?v=5')).json();
+    SCHEMA = await (await fetch('schemas/spiele.json?v=6')).json();
     KEY = SCHEMA.id;
     propOf = k => SCHEMA.properties.find(p => p.key === k);
     EDIT = SCHEMA.properties.filter(p => p.wd && p.weight !== 0).map(p => p.key);   // Merkmale, die Mutant und Ghost ändern können
@@ -222,7 +222,7 @@ function nodeLabel(i) {
 function loadImg(i, k) {
   const it = ITEMS[i], el = els[i], disc = el.querySelector('.disc');
   el._img = true; k = k || 0;
-  if (it.kind === 'mutant' && it.base && PIC.get(it.base)) { const s = PIC.get(it.base); disc.innerHTML = `<img class="ok" src="${esc(s.src)}" alt="" referrerpolicy="no-referrer">`; PIC.set(it.id, s); return; }
+  if (it.kind === 'mutant' && it.base && PIC.get(it.base)) { const s = PIC.get(it.base); disc.innerHTML = `<img class="ok" src="${esc(s.src)}" alt="" referrerpolicy="no-referrer">`; PIC.set(it.id, s); if (S.sel === it || S.center === it) renderPanel(); return; }
   const srcs = SRC.get(it.id) || [];
   if (k >= srcs.length) {
     disc.innerHTML = `<span class="tile">${esc(it.kind === 'ghost' ? 'G' : it.kind === 'mutant' ? 'M' : initials(it.title))}</span>`;
@@ -427,7 +427,7 @@ $('cp-go').onclick = () => {
 
 /* ---------------- Detailfeld ---------------- */
 function picHtml(it, cls) {
-  const s = PIC.get(it.id);
+  const s = PIC.get(it.id) || (it.kind === 'mutant' && it.base ? PIC.get(it.base) : null);
   if (s) return `<div class="${cls}${s.shape === 'wide' ? ' wide' : ''}${it.kind ? ' ' + it.kind : ''}"><img src="${esc(s.src)}" alt="" referrerpolicy="no-referrer"></div>`;
   return `<div class="${cls}${it.kind ? ' ' + it.kind : ''}" style="${it.kind ? '' : `background:hsl(${hue(it.title)} 45% 32%)`}">${it.kind === 'ghost' ? '<span>G</span>' : ''}</div>`;
 }
