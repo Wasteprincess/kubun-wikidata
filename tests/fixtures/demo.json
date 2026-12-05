@@ -1,0 +1,1202 @@
+{
+ "note": "Beispieldaten aus dem Gedächtnis, ungeprüft; nur für Tests und ?demo",
+ "loadedAt": "2026-12-05T20:00:00Z",
+ "items": [
+  {
+   "id": "demo-1",
+   "sitelinks": 50,
+   "title": "Portal",
+   "year": 2007,
+   "steam": [
+    "400"
+   ],
+   "genres": [
+    "Puzzlespiel",
+    "Ego-Shooter"
+   ],
+   "mechanics": [
+    "Portale"
+   ],
+   "series": [
+    "Portal"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "Valve"
+   ],
+   "publishers": [
+    "Valve"
+   ],
+   "engine": [
+    "Source"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+   ],
+   "countries": [
+    "Vereinigte Staaten"
+   ],
+   "pegi": "PEGI 12"
+  },
+  {
+   "id": "demo-2",
+   "sitelinks": 49,
+   "title": "Portal 2",
+   "year": 2011,
+   "steam": [
+    "620"
+   ],
+   "genres": [
+    "Puzzlespiel",
+    "Ego-Shooter"
+   ],
+   "mechanics": [
+    "Portale",
+    "Kooperatives Spiel"
+   ],
+   "series": [
+    "Portal"
+   ],
+   "modes": [
+    "Einzelspieler",
+    "Mehrspieler"
+   ],
+   "developers": [
+    "Valve"
+   ],
+   "publishers": [
+    "Valve"
+   ],
+   "composers": [
+    "Mike Morasky"
+   ],
+   "engine": [
+    "Source"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+   ],
+   "countries": [
+    "Vereinigte Staaten"
+   ],
+   "pegi": "PEGI 12"
+  },
+  {
+   "id": "demo-3",
+   "sitelinks": 48,
+   "title": "Half-Life 2",
+   "year": 2004,
+   "steam": [
+    "220"
+   ],
+   "genres": [
+    "Ego-Shooter"
+   ],
+   "series": [
+    "Half-Life"
+   ],
+   "setting": [
+    "City 17"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "Valve"
+   ],
+   "publishers": [
+    "Valve"
+   ],
+   "engine": [
+    "Source"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+   ],
+   "countries": [
+    "Vereinigte Staaten"
+   ],
+   "pegi": "PEGI 16"
+  },
+  {
+   "id": "demo-4",
+   "sitelinks": 47,
+   "title": "Team Fortress 2",
+   "year": 2007,
+   "steam": [
+    "440"
+   ],
+   "genres": [
+    "Ego-Shooter"
+   ],
+   "modes": [
+    "Mehrspieler"
+   ],
+   "developers": [
+    "Valve"
+   ],
+   "publishers": [
+    "Valve"
+   ],
+   "engine": [
+    "Source"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+   ],
+   "countries": [
+    "Vereinigte Staaten"
+   ],
+   "pegi": "PEGI 16"
+  },
+  {
+   "id": "demo-5",
+   "sitelinks": 46,
+   "title": "Hollow Knight",
+   "year": 2017,
+   "steam": [
+    "367520"
+   ],
+   "genres": [
+    "Metroidvania",
+    "Action-Adventure"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "Team Cherry"
+   ],
+   "publishers": [
+    "Team Cherry"
+   ],
+   "engine": [
+    "Unity"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux",
+    "Nintendo Switch"
+   ],
+   "countries": [
+    "Australien"
+   ],
+   "pegi": "PEGI 7"
+  },
+  {
+   "id": "demo-6",
+   "sitelinks": 45,
+   "title": "Celeste",
+   "year": 2018,
+   "steam": [
+    "504230"
+   ],
+   "genres": [
+    "Jump ’n’ Run"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "Maddy Makes Games"
+   ],
+   "publishers": [
+    "Maddy Makes Games"
+   ],
+   "designers": [
+    "Maddy Thorson"
+   ],
+   "composers": [
+    "Lena Raine"
+   ],
+   "engine": [
+    "XNA"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux",
+    "Nintendo Switch"
+   ],
+   "countries": [
+    "Kanada"
+   ],
+   "pegi": "PEGI 7"
+  },
+  {
+   "id": "demo-7",
+   "sitelinks": 44,
+   "title": "Hades",
+   "year": 2020,
+   "steam": [
+    "1145360"
+   ],
+   "genres": [
+    "Roguelike",
+    "Action-Rollenspiel"
+   ],
+   "mechanics": [
+    "Prozedurale Generierung"
+   ],
+   "subjects": [
+    "Griechische Mythologie"
+   ],
+   "setting": [
+    "Unterwelt"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "Supergiant Games"
+   ],
+   "publishers": [
+    "Supergiant Games"
+   ],
+   "composers": [
+    "Darren Korb"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Nintendo Switch"
+   ],
+   "countries": [
+    "Vereinigte Staaten"
+   ],
+   "pegi": "PEGI 12"
+  },
+  {
+   "id": "demo-8",
+   "sitelinks": 43,
+   "title": "Bastion",
+   "year": 2011,
+   "steam": [
+    "107100"
+   ],
+   "genres": [
+    "Action-Rollenspiel"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "Supergiant Games"
+   ],
+   "publishers": [
+    "Warner Bros. Interactive Entertainment"
+   ],
+   "composers": [
+    "Darren Korb"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+   ],
+   "countries": [
+    "Vereinigte Staaten"
+   ],
+   "pegi": "PEGI 12"
+  },
+  {
+   "id": "demo-9",
+   "sitelinks": 42,
+   "title": "Slay the Spire",
+   "year": 2019,
+   "steam": [
+    "646570"
+   ],
+   "genres": [
+    "Roguelike",
+    "Deckbuilding"
+   ],
+   "mechanics": [
+    "Deckbau",
+    "Prozedurale Generierung"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "Mega Crit"
+   ],
+   "publishers": [
+    "Humble Bundle"
+   ],
+   "engine": [
+    "libGDX"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+   ],
+   "countries": [
+    "Vereinigte Staaten"
+   ],
+   "pegi": "PEGI 12"
+  },
+  {
+   "id": "demo-10",
+   "sitelinks": 41,
+   "title": "Dead Cells",
+   "year": 2018,
+   "steam": [
+    "588650"
+   ],
+   "genres": [
+    "Roguelike",
+    "Metroidvania"
+   ],
+   "mechanics": [
+    "Prozedurale Generierung",
+    "Permadeath"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "Motion Twin"
+   ],
+   "publishers": [
+    "Motion Twin"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux",
+    "Nintendo Switch"
+   ],
+   "countries": [
+    "Frankreich"
+   ],
+   "pegi": "PEGI 16"
+  },
+  {
+   "id": "demo-11",
+   "sitelinks": 40,
+   "title": "Stardew Valley",
+   "year": 2016,
+   "steam": [
+    "413150"
+   ],
+   "genres": [
+    "Lebenssimulation",
+    "Rollenspiel"
+   ],
+   "mechanics": [
+    "Landwirtschaft"
+   ],
+   "modes": [
+    "Einzelspieler",
+    "Mehrspieler"
+   ],
+   "developers": [
+    "ConcernedApe"
+   ],
+   "publishers": [
+    "ConcernedApe"
+   ],
+   "designers": [
+    "Eric Barone"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux",
+    "Nintendo Switch"
+   ],
+   "countries": [
+    "Vereinigte Staaten"
+   ],
+   "pegi": "PEGI 7"
+  },
+  {
+   "id": "demo-12",
+   "sitelinks": 39,
+   "title": "Terraria",
+   "year": 2011,
+   "steam": [
+    "105600"
+   ],
+   "genres": [
+    "Action-Adventure",
+    "Sandbox"
+   ],
+   "mechanics": [
+    "Crafting",
+    "Prozedurale Generierung"
+   ],
+   "modes": [
+    "Einzelspieler",
+    "Mehrspieler"
+   ],
+   "developers": [
+    "Re-Logic"
+   ],
+   "publishers": [
+    "Re-Logic"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+   ],
+   "countries": [
+    "Vereinigte Staaten"
+   ],
+   "pegi": "PEGI 12"
+  },
+  {
+   "id": "demo-13",
+   "sitelinks": 38,
+   "title": "Undertale",
+   "year": 2015,
+   "steam": [
+    "391540"
+   ],
+   "genres": [
+    "Rollenspiel"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "Toby Fox"
+   ],
+   "publishers": [
+    "Toby Fox"
+   ],
+   "designers": [
+    "Toby Fox"
+   ],
+   "composers": [
+    "Toby Fox"
+   ],
+   "engine": [
+    "GameMaker"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+   ],
+   "countries": [
+    "Vereinigte Staaten"
+   ],
+   "pegi": "PEGI 12"
+  },
+  {
+   "id": "demo-14",
+   "sitelinks": 37,
+   "title": "Disco Elysium",
+   "year": 2019,
+   "steam": [
+    "632470"
+   ],
+   "genres": [
+    "Rollenspiel"
+   ],
+   "mechanics": [
+    "Dialogsystem"
+   ],
+   "setting": [
+    "Revachol"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "ZA/UM"
+   ],
+   "publishers": [
+    "ZA/UM"
+   ],
+   "engine": [
+    "Unity"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS"
+   ],
+   "countries": [
+    "Vereinigtes Königreich",
+    "Estland"
+   ],
+   "pegi": "PEGI 18"
+  },
+  {
+   "id": "demo-15",
+   "sitelinks": 36,
+   "title": "Baldur's Gate 3",
+   "year": 2023,
+   "steam": [
+    "1086940"
+   ],
+   "genres": [
+    "Rollenspiel"
+   ],
+   "mechanics": [
+    "Rundenbasierter Kampf"
+   ],
+   "series": [
+    "Baldur's Gate"
+   ],
+   "subjects": [
+    "Dungeons & Dragons"
+   ],
+   "modes": [
+    "Einzelspieler",
+    "Mehrspieler"
+   ],
+   "developers": [
+    "Larian Studios"
+   ],
+   "publishers": [
+    "Larian Studios"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "PlayStation 5"
+   ],
+   "countries": [
+    "Belgien"
+   ],
+   "pegi": "PEGI 18"
+  },
+  {
+   "id": "demo-16",
+   "sitelinks": 35,
+   "title": "The Witcher 3: Wild Hunt",
+   "year": 2015,
+   "steam": [
+    "292030"
+   ],
+   "genres": [
+    "Action-Rollenspiel"
+   ],
+   "mechanics": [
+    "Offene Spielwelt"
+   ],
+   "series": [
+    "The Witcher"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "CD Projekt Red"
+   ],
+   "publishers": [
+    "CD Projekt"
+   ],
+   "engine": [
+    "REDengine"
+   ],
+   "platforms": [
+    "Windows",
+    "PlayStation 4",
+    "Xbox One",
+    "Nintendo Switch"
+   ],
+   "countries": [
+    "Polen"
+   ],
+   "pegi": "PEGI 18"
+  },
+  {
+   "id": "demo-17",
+   "sitelinks": 34,
+   "title": "Elden Ring",
+   "year": 2022,
+   "steam": [
+    "1245620"
+   ],
+   "genres": [
+    "Action-Rollenspiel"
+   ],
+   "mechanics": [
+    "Offene Spielwelt"
+   ],
+   "modes": [
+    "Einzelspieler",
+    "Mehrspieler"
+   ],
+   "developers": [
+    "FromSoftware"
+   ],
+   "publishers": [
+    "Bandai Namco Entertainment"
+   ],
+   "designers": [
+    "Hidetaka Miyazaki"
+   ],
+   "platforms": [
+    "Windows",
+    "PlayStation 5",
+    "Xbox Series X/S"
+   ],
+   "countries": [
+    "Japan"
+   ],
+   "pegi": "PEGI 16"
+  },
+  {
+   "id": "demo-18",
+   "sitelinks": 33,
+   "title": "Dark Souls III",
+   "year": 2016,
+   "steam": [
+    "374320"
+   ],
+   "genres": [
+    "Action-Rollenspiel"
+   ],
+   "series": [
+    "Dark Souls"
+   ],
+   "modes": [
+    "Einzelspieler",
+    "Mehrspieler"
+   ],
+   "developers": [
+    "FromSoftware"
+   ],
+   "publishers": [
+    "Bandai Namco Entertainment"
+   ],
+   "designers": [
+    "Hidetaka Miyazaki"
+   ],
+   "platforms": [
+    "Windows",
+    "PlayStation 4",
+    "Xbox One"
+   ],
+   "countries": [
+    "Japan"
+   ],
+   "pegi": "PEGI 16"
+  },
+  {
+   "id": "demo-19",
+   "sitelinks": 32,
+   "title": "Factorio",
+   "year": 2020,
+   "steam": [
+    "427520"
+   ],
+   "genres": [
+    "Aufbauspiel",
+    "Simulation"
+   ],
+   "mechanics": [
+    "Automatisierung",
+    "Crafting"
+   ],
+   "modes": [
+    "Einzelspieler",
+    "Mehrspieler"
+   ],
+   "developers": [
+    "Wube Software"
+   ],
+   "publishers": [
+    "Wube Software"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+   ],
+   "countries": [
+    "Tschechien"
+   ],
+   "pegi": "PEGI 7"
+  },
+  {
+   "id": "demo-20",
+   "sitelinks": 31,
+   "title": "RimWorld",
+   "year": 2018,
+   "steam": [
+    "294100"
+   ],
+   "genres": [
+    "Aufbauspiel",
+    "Simulation"
+   ],
+   "mechanics": [
+    "Prozedurale Generierung"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "Ludeon Studios"
+   ],
+   "publishers": [
+    "Ludeon Studios"
+   ],
+   "designers": [
+    "Tynan Sylvester"
+   ],
+   "engine": [
+    "Unity"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+   ],
+   "countries": [
+    "Kanada"
+   ],
+   "pegi": "PEGI 16"
+  },
+  {
+   "id": "demo-21",
+   "sitelinks": 30,
+   "title": "Cities: Skylines",
+   "year": 2015,
+   "steam": [
+    "255710"
+   ],
+   "genres": [
+    "Städtebausimulation"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "Colossal Order"
+   ],
+   "publishers": [
+    "Paradox Interactive"
+   ],
+   "engine": [
+    "Unity"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+   ],
+   "countries": [
+    "Finnland"
+   ],
+   "pegi": "PEGI 3"
+  },
+  {
+   "id": "demo-22",
+   "sitelinks": 29,
+   "title": "Sid Meier’s Civilization VI",
+   "year": 2016,
+   "steam": [
+    "289070"
+   ],
+   "genres": [
+    "Rundenbasierte Strategie"
+   ],
+   "mechanics": [
+    "Rundenbasierter Kampf"
+   ],
+   "series": [
+    "Civilization"
+   ],
+   "modes": [
+    "Einzelspieler",
+    "Mehrspieler"
+   ],
+   "developers": [
+    "Firaxis Games"
+   ],
+   "publishers": [
+    "2K"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+   ],
+   "countries": [
+    "Vereinigte Staaten"
+   ],
+   "pegi": "PEGI 12"
+  },
+  {
+   "id": "demo-23",
+   "sitelinks": 28,
+   "title": "Journey",
+   "year": 2012,
+   "steam": [
+    "638230"
+   ],
+   "genres": [
+    "Adventure"
+   ],
+   "modes": [
+    "Einzelspieler",
+    "Mehrspieler"
+   ],
+   "developers": [
+    "Thatgamecompany"
+   ],
+   "publishers": [
+    "Annapurna Interactive"
+   ],
+   "designers": [
+    "Jenova Chen"
+   ],
+   "composers": [
+    "Austin Wintory"
+   ],
+   "platforms": [
+    "Windows",
+    "PlayStation 4"
+   ],
+   "countries": [
+    "Vereinigte Staaten"
+   ],
+   "pegi": "PEGI 7"
+  },
+  {
+   "id": "demo-24",
+   "sitelinks": 27,
+   "title": "Inside",
+   "year": 2016,
+   "steam": [
+    "304430"
+   ],
+   "genres": [
+    "Puzzle-Plattformer"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "Playdead"
+   ],
+   "publishers": [
+    "Playdead"
+   ],
+   "engine": [
+    "Unity"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Xbox One"
+   ],
+   "countries": [
+    "Dänemark"
+   ],
+   "pegi": "PEGI 18"
+  },
+  {
+   "id": "demo-25",
+   "sitelinks": 26,
+   "title": "Limbo",
+   "year": 2010,
+   "steam": [
+    "48000"
+   ],
+   "genres": [
+    "Puzzle-Plattformer"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "Playdead"
+   ],
+   "publishers": [
+    "Playdead"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+   ],
+   "countries": [
+    "Dänemark"
+   ],
+   "pegi": "PEGI 16"
+  },
+  {
+   "id": "demo-26",
+   "sitelinks": 25,
+   "title": "Outer Wilds",
+   "year": 2019,
+   "steam": [
+    "753640"
+   ],
+   "genres": [
+    "Adventure"
+   ],
+   "mechanics": [
+    "Zeitschleife"
+   ],
+   "subjects": [
+    "Weltraum"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "Mobius Digital"
+   ],
+   "publishers": [
+    "Annapurna Interactive"
+   ],
+   "engine": [
+    "Unity"
+   ],
+   "platforms": [
+    "Windows",
+    "PlayStation 4",
+    "Xbox One"
+   ],
+   "countries": [
+    "Vereinigte Staaten"
+   ],
+   "pegi": "PEGI 12"
+  },
+  {
+   "id": "demo-27",
+   "sitelinks": 24,
+   "title": "Return of the Obra Dinn",
+   "year": 2018,
+   "steam": [
+    "653530"
+   ],
+   "genres": [
+    "Puzzlespiel",
+    "Adventure"
+   ],
+   "subjects": [
+    "Seefahrt"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "3909 LLC"
+   ],
+   "publishers": [
+    "3909 LLC"
+   ],
+   "designers": [
+    "Lucas Pope"
+   ],
+   "engine": [
+    "Unity"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS"
+   ],
+   "countries": [
+    "Vereinigte Staaten"
+   ],
+   "pegi": "PEGI 12"
+  },
+  {
+   "id": "demo-28",
+   "sitelinks": 23,
+   "title": "Papers, Please",
+   "year": 2013,
+   "steam": [
+    "239030"
+   ],
+   "genres": [
+    "Simulation",
+    "Puzzlespiel"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "3909 LLC"
+   ],
+   "publishers": [
+    "3909 LLC"
+   ],
+   "designers": [
+    "Lucas Pope"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+   ],
+   "countries": [
+    "Vereinigte Staaten"
+   ],
+   "pegi": "PEGI 16"
+  },
+  {
+   "id": "demo-29",
+   "sitelinks": 22,
+   "title": "Firewatch",
+   "year": 2016,
+   "steam": [
+    "383870"
+   ],
+   "genres": [
+    "Adventure"
+   ],
+   "setting": [
+    "Wyoming"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "Campo Santo"
+   ],
+   "publishers": [
+    "Panic"
+   ],
+   "engine": [
+    "Unity"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux",
+    "PlayStation 4"
+   ],
+   "countries": [
+    "Vereinigte Staaten"
+   ],
+   "pegi": "PEGI 16"
+  },
+  {
+   "id": "demo-30",
+   "sitelinks": 21,
+   "title": "What Remains of Edith Finch",
+   "year": 2017,
+   "steam": [
+    "501300"
+   ],
+   "genres": [
+    "Adventure"
+   ],
+   "setting": [
+    "Washington"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "Giant Sparrow"
+   ],
+   "publishers": [
+    "Annapurna Interactive"
+   ],
+   "engine": [
+    "Unreal Engine 4"
+   ],
+   "platforms": [
+    "Windows",
+    "PlayStation 4",
+    "Xbox One"
+   ],
+   "countries": [
+    "Vereinigte Staaten"
+   ],
+   "pegi": "PEGI 16"
+  },
+  {
+   "id": "demo-31",
+   "sitelinks": 20,
+   "title": "Subnautica",
+   "year": 2018,
+   "steam": [
+    "264710"
+   ],
+   "genres": [
+    "Survival",
+    "Action-Adventure"
+   ],
+   "mechanics": [
+    "Crafting",
+    "Offene Spielwelt"
+   ],
+   "setting": [
+    "Ozean"
+   ],
+   "modes": [
+    "Einzelspieler"
+   ],
+   "developers": [
+    "Unknown Worlds Entertainment"
+   ],
+   "publishers": [
+    "Unknown Worlds Entertainment"
+   ],
+   "engine": [
+    "Unity"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "PlayStation 4"
+   ],
+   "countries": [
+    "Vereinigte Staaten"
+   ],
+   "pegi": "PEGI 12"
+  },
+  {
+   "id": "demo-32",
+   "sitelinks": 19,
+   "title": "Cuphead",
+   "year": 2017,
+   "steam": [
+    "268910"
+   ],
+   "genres": [
+    "Run and Gun",
+    "Jump ’n’ Run"
+   ],
+   "modes": [
+    "Einzelspieler",
+    "Mehrspieler"
+   ],
+   "developers": [
+    "Studio MDHR"
+   ],
+   "publishers": [
+    "Studio MDHR"
+   ],
+   "engine": [
+    "Unity"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Xbox One",
+    "Nintendo Switch"
+   ],
+   "countries": [
+    "Kanada"
+   ],
+   "pegi": "PEGI 7"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Kubun · Spiele aus Wikidata</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><b>kubun</b><span>Spiele</span></div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Spiel suchen" autocomplete="off" aria-label="Spiel suchen">
+    <ul id="hits" role="listbox" hidden></ul>
+  </div>
+  <button id="btn-data" class="ghost" title="Daten, Abdeckung, Messung">Daten</button>
+  <button id="btn-info" class="ghost" title="Was ist das?">?</button>
+</header>
+
+<main id="stage" aria-label="Welt der Spiele">
+  <div id="layer"></div>
+  <div id="weights" aria-live="polite"></div>
+  <div class="zoom">
+    <button id="z-in" aria-label="Hineinzoomen">+</button>
+    <button id="z-home" aria-label="Zum Zentrum">◎</button>
+    <button id="z-out" aria-label="Herauszoomen">−</button>
+  </div>
+  <div id="busy" hidden><span></span> Die Welt ordnet sich …</div>
+</main>
+
+<aside id="panel" aria-live="polite">
+  <button id="panel-grip" aria-label="Detailfeld auf- oder zuklappen"></button>
+  <div id="panel-body"></div>
+</aside>
+
+<div id="loader">
+  <div class="card">
+    <div class="brand big"><b>kubun</b><span>Spiele</span></div>
+    <p id="load-msg">Frage Wikidata …</p>
+    <div class="bar"><i id="load-bar"></i></div>
+    <p class="fine">Die Daten kommen direkt von Wikidata (CC0) in deinen Browser. Kubun speichert nichts auf einem Server.</p>
+    <button id="load-retry" hidden>Noch einmal versuchen</button>
+  </div>
+</div>
+
+<dialog id="dlg-data">
+  <form method="dialog" class="dlg">
+    <h2>Daten</h2>
+    <div class="row">
+      <label>Anzahl Spiele
+        <select id="opt-size"></select>
+      </label>
+      <label class="check"><input type="checkbox" id="opt-rarity"> Seltenheit für Plattform und Herkunftsland</label>
+    </div>
+    <p class="fine" id="data-stand"></p>
+    <div class="row"><button type="button" id="btn-reload">Neu aus Wikidata laden</button></div>
+    <h3>Abdeckung in Wikidata</h3>
+    <p class="fine">Anteil der geladenen Spiele, bei denen das Merkmal in Wikidata eingetragen ist. Fehlende Angaben zählen beim Vergleich nicht; hier setzt später das Anreichern an.</p>
+    <div id="cov"></div>
+    <h3>Messung</h3>
+    <p class="fine">Erhalt der Reihenfolge nach Ähnlichkeit in der aktuellen Welt: Trefferquote der 4 und 8 ähnlichsten unter den 4 und 8 nächsten auf der Karte, Spearman über die 20 ähnlichsten, Überlappungen.</p>
+    <div class="row"><button type="button" id="btn-measure">Jetzt messen</button></div>
+    <pre id="measure"></pre>
+    <div class="row end"><button value="close">Schließen</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-info">
+  <form method="dialog" class="dlg">
+    <h2>Was ist das?</h2>
+    <p>Kubun ordnet Spiele räumlich nach Ähnlichkeit. Im Zentrum steht ein Spiel, ähnliche liegen nah, unähnliche weit weg. Tippe ein Spiel an, um zu sehen, warum es dort liegt. Ein Stern auf einem Merkmal formt die Welt um: Spiele mit diesem Merkmal rücken näher.</p>
+    <h3>Woher kommen Daten und Bilder?</h3>
+    <ul>
+      <li><b>Daten:</b> live aus <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (CC0), abgefragt von deinem Browser. Dieses Projekt speichert und verbreitet keine Daten.</li>
+      <li><b>Bilder:</b> Shopbilder von Steam, die die Rechteinhaber dort selbst veröffentlichen, direkt eingebunden; sonst freie Bilder von Wikimedia Commons (Lizenz und Urheber auf der jeweiligen Dateiseite). Rechte an Bildern und Marken liegen bei den jeweiligen Inhabern.</li>
+      <li><b>Fehlt etwas?</b> Fehlende Angaben lassen sich direkt in Wikidata ergänzen; davon profitieren auch Wikipedia und alle anderen, die Wikidata nutzen.</li>
+    </ul>
+    <h3>Code</h3>
+    <p>Kubun ist freie Software unter der Mozilla Public License 2.0, Schemas unter CC0. Ein Projekt von Greta Hoffmann.</p>
+    <div class="row end"><button value="close">Schließen</button></div>
+  </form>
+</dialog>
+
+<script src="core/kubun-core.js"></script>
+<script src="core/kubun-world.js"></script>
+<script src="src/wikidata.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+{
+ "id": "spiele",
+ "label": "Spiele",
+ "item_label": "Spiel",
+ "source": "wikidata",
+ "title": "title",
+ "search": [
+  "title",
+  "developers",
+  "series"
+ ],
+ "note": "Live aus Wikidata. Gewichte und τ sind vorläufige Startwerte (05.12.2026), nicht kuratiert.",
+ "core": 2,
+ "curation": {
+  "by": "Claude (Startwerte), Freigabe Greta Hoffmann offen",
+  "status": "vorläufig",
+  "date": "2026-12-05"
+ },
+ "wikidata": {
+  "class": "Q7889",
+  "require": "P1733",
+  "rank_by": "sitelinks",
+  "sizes": [
+   200,
+   400,
+   800
+  ],
+  "default_size": 400,
+  "languages": "de,en,mul"
+ },
+ "groups": {
+  "inhalt": {
+   "label": "Inhalt",
+   "weight": 0.35
+  },
+  "spiel": {
+   "label": "Spielweise",
+   "weight": 0.15
+  },
+  "macher": {
+   "label": "Studio und Team",
+   "weight": 0.2
+  },
+  "technik": {
+   "label": "Technik",
+   "weight": 0.1
+  },
+  "zeit": {
+   "label": "Zeit",
+   "weight": 0.1
+  },
+  "herkunft": {
+   "label": "Herkunft",
+   "weight": 0.05
+  },
+  "freigabe": {
+   "label": "Freigabe",
+   "weight": 0.05
+  }
+ },
+ "defaults": {
+  "links": {
+   "alpha": 0.8,
+   "beta": 0.2,
+   "idf": true
+  }
+ },
+ "magnet": {
+  "lambda": 0.5
+ },
+ "serendipity": {
+  "detour_share": 0.1,
+  "max_share": 0.3,
+  "lambda_r": 0.8,
+  "lambda_r_min": 0.4,
+  "pool": 4,
+  "rare_share": 0.05,
+  "near_delta": 0.1,
+  "status": "vorläufig"
+ },
+ "properties": [
+  {
+   "key": "title",
+   "label": "Titel",
+   "column": "title",
+   "type": "string",
+   "weight": 0
+  },
+  {
+   "key": "year",
+   "label": "Jahr",
+   "column": "year",
+   "type": "int",
+   "tau": 5,
+   "group": "zeit",
+   "phrase": "das Jahr",
+   "wd": {
+    "pid": "P577",
+    "kind": "year"
+   }
+  },
+  {
+   "key": "genres",
+   "label": "Genre",
+   "column": "genres",
+   "type": "links",
+   "group": "inhalt",
+   "share": 0.35,
+   "phrase": "das Genre",
+   "wd": {
+    "pid": "P136",
+    "kind": "items"
+   }
+  },
+  {
+   "key": "mechanics",
+   "label": "Spielmechanik",
+   "column": "mechanics",
+   "type": "links",
+   "group": "inhalt",
+   "share": 0.25,
+   "phrase": "die Spielmechanik",
+   "wd": {
+    "pid": "P4151",
+    "kind": "items"
+   }
+  },
+  {
+   "key": "series",
+   "label": "Reihe",
+   "column": "series",
+   "type": "links",
+   "group": "inhalt",
+   "share": 0.15,
+   "phrase": "die Reihe",
+   "wd": {
+    "pid": "P179",
+    "kind": "items"
+   }
+  },
+  {
+   "key": "subjects",
+   "label": "Thema",
+   "column": "subjects",
+   "type": "links",
+   "group": "inhalt",
+   "share": 0.15,
+   "phrase": "das Thema",
+   "wd": {
+    "pid": "P921",
+    "kind": "items"
+   }
+  },
+  {
+   "key": "setting",
+   "label": "Handlungsort",
+   "column": "setting",
+   "type": "links",
+   "group": "inhalt",
+   "share": 0.1,
+   "phrase": "den Handlungsort",
+   "wd": {
+    "pid": "P840",
+    "kind": "items"
+   }
+  },
+  {
+   "key": "modes",
+   "label": "Spielmodus",
+   "column": "modes",
+   "type": "links",
+   "group": "spiel",
+   "share": 0.6,
+   "phrase": "den Spielmodus",
+   "wd": {
+    "pid": "P404",
+    "kind": "items"
+   }
+  },
+  {
+   "key": "input",
+   "label": "Eingabegerät",
+   "column": "input",
+   "type": "links",
+   "group": "spiel",
+   "share": 0.4,
+   "phrase": "das Eingabegerät",
+   "wd": {
+    "pid": "P479",
+    "kind": "items"
+   }
+  },
+  {
+   "key": "developers",
+   "label": "Entwicklung",
+   "column": "developers",
+   "type": "links",
+   "group": "macher",
+   "share": 0.45,
+   "phrase": "das Studio",
+   "wd": {
+    "pid": "P178",
+    "kind": "items"
+   }
+  },
+  {
+   "key": "publishers",
+   "label": "Publisher",
+   "column": "publishers",
+   "type": "links",
+   "group": "macher",
+   "share": 0.25,
+   "phrase": "den Publisher",
+   "wd": {
+    "pid": "P123",
+    "kind": "items"
+   }
+  },
+  {
+   "key": "designers",
+   "label": "Game Design",
+   "column": "designers",
+   "type": "links",
+   "group": "macher",
+   "share": 0.2,
+   "phrase": "das Game Design",
+   "wd": {
+    "pid": "P287",
+    "kind": "items"
+   }
+  },
+  {
+   "key": "composers",
+   "label": "Musik",
+   "column": "composers",
+   "type": "links",
+   "group": "macher",
+   "share": 0.1,
+   "phrase": "die Musik",
+   "wd": {
+    "pid": "P86",
+    "kind": "items"
+   }
+  },
+  {
+   "key": "engine",
+   "label": "Engine",
+   "column": "engine",
+   "type": "links",
+   "group": "technik",
+   "share": 0.5,
+   "phrase": "die Engine",
+   "wd": {
+    "pid": "P408",
+    "kind": "items"
+   }
+  },
+  {
+   "key": "platforms",
+   "label": "Plattform",
+   "column": "platforms",
+   "type": "links",
+   "group": "technik",
+   "share": 0.5,
+   "rarity": true,
+   "phrase": "die Plattform",
+   "wd": {
+    "pid": "P400",
+    "kind": "items"
+   }
+  },
+  {
+   "key": "countries",
+   "label": "Herkunftsland",
+   "column": "countries",
+   "type": "links",
+   "group": "herkunft",
+   "rarity": true,
+   "phrase": "das Herkunftsland",
+   "wd": {
+    "pid": "P495",
+    "kind": "items"
+   }
+  },
+  {
+   "key": "pegi",
+   "label": "PEGI",
+   "column": "pegi",
+   "type": "enum",
+   "group": "freigabe",
+   "phrase": "die Altersfreigabe",
+   "wd": {
+    "pid": "P908",
+    "kind": "first"
+   },
+   "order": [
+    "PEGI 3",
+    "PEGI 7",
+    "PEGI 12",
+    "PEGI 16",
+    "PEGI 18"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "inhalt",
+   "label": "Inhalt",
+   "keys": [
+    "genres",
+    "mechanics",
+    "series",
+    "subjects",
+    "setting"
+   ]
+  },
+  {
+   "id": "spiel",
+   "label": "Spielweise",
+   "keys": [
+    "modes",
+    "input"
+   ]
+  },
+  {
+   "id": "macher",
+   "label": "Studio und Team",
+   "keys": [
+    "developers",
+    "publishers",
+    "designers",
+    "composers"
+   ]
+  },
+  {
+   "id": "technik",
+   "label": "Technik",
+   "keys": [
+    "engine",
+    "platforms"
+   ]
+  },
+  {
+   "id": "rest",
+   "label": "Weiteres",
+   "keys": [
+    "year",
+    "countries",
+    "pegi"
+   ]
+  }
+ ]
+}

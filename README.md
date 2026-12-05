@@ -1,0 +1,97 @@
+# Kubun · Spiele aus Wikidata
+
+Kubun ordnet Dinge räumlich nach Ähnlichkeit: Im Zentrum steht ein Eintrag, ähnliche liegen nah, unähnliche weit weg.
+Wer ein Merkmal mit Sternen gewichtet, formt die Welt um. Dieser Prototyp testet Kubun mit einem echten, offenen
+Datensatz: Videospiele aus [Wikidata](https://www.wikidata.org).
+
+Kubun ist für visuelle und räumliche Denkerinnen gedacht, deshalb zeigt jeder Knoten ein Bild.
+
+## Grundsatz: nur Interface
+
+Dieses Repo enthält **keine Daten und keine Bilder**.
+
+- **Daten:** Der Browser der Person, die Kubun benutzt, fragt sie direkt beim
+  [Wikidata Query Service](https://query.wikidata.org) ab. Wikidata steht unter CC0. Ein Zwischenspeicher liegt
+  höchstens eine Woche im Browser dieser Person (localStorage), nie auf einem Server von Kubun.
+- **Bilder:** werden direkt von ihrer Quelle eingebunden, nicht kopiert.
+  1. Steam-Shopbilder über die Steam-ID aus Wikidata (P1733). Die Rechteinhaber veröffentlichen sie dort selbst.
+  2. Sonst freie Bilder von Wikimedia Commons (P18 Bild, P154 Logo); Lizenz und Urheber stehen auf der Dateiseite,
+     die Kubun verlinkt.
+  3. Sonst eine Kachel mit Anfangsbuchstaben.
+
+  Nicht verwendet werden Cover aus der englischen Wikipedia: Sie liegen dort nur unter US-Fair-Use, nicht mit Erlaubnis
+  der Rechteinhaber.
+- Rechte an Bildern und Marken bleiben bei den jeweiligen Inhabern. Keine Rechtsberatung; vor einem öffentlichen
+  Launch prüfen lassen.
+
+## Ausprobieren
+
+- Live: `https://wasteprincess.github.io/kubun-wikidata/` (sobald das Repo öffentlich und GitHub Pages aktiv ist)
+- `?demo` lädt 32 Beispielspiele aus `tests/fixtures/demo.json` statt Wikidata (aus dem Gedächtnis, ungeprüft, nur für
+  Tests und Vorführungen ohne Netz).
+- `?center=Q…` setzt das Zentrum auf ein Wikidata-Objekt.
+- Unter **Daten**: Anzahl der Spiele (200, 400, 800), Seltenheitsschalter, neu laden, **Abdeckung je Merkmal** in
+  Wikidata und **Messung** (Erhalt der Reihenfolge nach Ähnlichkeit, Überlappungen).
+
+Lokal: irgendeinen statischen Server im Repo starten (z. B. `python3 -m http.server`) und `index.html` öffnen.
+
+## Aufbau
+
+| Pfad | Inhalt |
+|---|---|
+| `index.html`, `style.css`, `app.js` | Oberfläche, richtet sich nach dem Schema |
+| `core/kubun-core.js`, `core/kubun-world.js` | Kern und Welt, unverändert aus [kubun-demonstrator](https://github.com/Wasteprincess/kubun-demonstrator) |
+| `src/wikidata.js` | Abfragen, Auswertung, Bildquellen, Lücken, Abdeckung; lädt im Browser |
+| `schemas/spiele.yaml` | Quelle des Schemas: Facetten, Wikidata-Eigenschaften, Gruppen, Gewichte (vorläufig) |
+| `schemas/spiele.json` | daraus erzeugt (`npm run build`), wird von der Seite geladen |
+| `tests/` | Node-Tests (`npm test`), Beispieldaten |
+
+### Auswahl und Merkmale
+
+Auswahl: Videospiele (Q7889) mit Steam-ID (P1733), sortiert nach Zahl der Wikipedia-Sprachversionen (Sitelinks).
+
+| Gruppe (Gewicht) | Merkmale (Wikidata) |
+|---|---|
+| Inhalt (0,35) | Genre P136, Spielmechanik P4151, Reihe P179, Thema P921, Handlungsort P840 |
+| Spielweise (0,15) | Spielmodus P404, Eingabegerät P479 |
+| Studio und Team (0,20) | Entwicklung P178, Publisher P123, Game Design P287, Musik P86 |
+| Technik (0,10) | Engine P408, Plattform P400 |
+| Zeit (0,10) | Jahr der Erstveröffentlichung P577 (τ = 5 Jahre) |
+| Herkunft (0,05) | Herkunftsland P495 |
+| Freigabe (0,05) | PEGI P908 |
+
+Alle Gewichte sind vorläufige Startwerte (05.12.2026) und noch nicht kuratiert.
+
+## Befunde
+
+**Lückenhafte Einträge wirken näher (05.12.2026, Beispieldaten).** Fehlende Angaben zählen nach Konzept 3.1 weder für
+noch gegen die Nähe. Bei Wikidata ist die Abdeckung je Merkmal sehr unterschiedlich, das verzerrt: Zu Portal 2 liegt
+Team Fortress 2 (Abdeckung 0,65, d = 0,190) vor Portal (Abdeckung 0,79, d = 0,234), weil Portal mehr Angaben hat, an
+denen es sich unterscheiden kann. Mit Schrumpfen nach Abdeckung (d' = c · d + (1 − c) · 0,5) wäre Portal wieder vorn
+(0,289 gegen 0,298). Nicht umgesetzt; Entscheidung offen. Ein Test hält den Stand fest.
+
+**Seltenheitsgewicht bei Listen.** „Einzelspieler“ kommt fast überall vor und zählt durch ln(N/n) kaum noch; fehlt dem
+Kandidaten dafür „Mehrspieler“, wiegt das schwer (Spielmodus Portal 2 → Portal: δ = 0,96).
+
+**Erhalt der Reihenfolge (Beispieldaten, 32 Spiele, ohne Gewichte):** Trefferquote 4 nächste 0,32 bis 0,47,
+8 nächste 0,41 bis 0,47, Spearman 0,32 bis 0,36, keine Überlappungen. Messung mit echten Wikidata-Daten steht aus.
+
+## Anreichern (nächste Ausbaustufe)
+
+Jeder Eintrag zeigt, welche Merkmale in Wikidata fehlen, mit Link zum Ergänzen. Daraus soll ein Spiel werden: Jeder
+Kubun legt fest, welche Kategorien er braucht; Spielerinnen ergänzen fehlende Angaben direkt in Wikidata. Davon
+profitieren Kubun, Wikipedia und alle anderen, die Wikidata nutzen. Die Zuordnung uneinheitlicher Wikidata-Werte zu den
+Kategorien eines Kubuns (z. B. welche Genres zusammengehören) ist eine kuratierte Einschätzung und gehört in eine
+Kubun-eigene Wissensbasis (Meta-Kubuns), nicht nach Wikidata.
+
+## Tests
+
+```
+npm install
+npm test
+```
+
+## Lizenz
+
+Code: [Mozilla Public License 2.0](LICENSE). Schemas (`schemas/`): CC0 1.0.
+Ein Projekt von Greta Hoffmann.
