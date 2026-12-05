@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <title>Kubun · Spiele aus Wikidata</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header id="top">
@@ -15,12 +15,23 @@
     <input id="q" type="search" placeholder="Spiel suchen" autocomplete="off" aria-label="Spiel suchen">
     <ul id="hits" role="listbox" hidden></ul>
   </div>
-  <button id="btn-data" class="ghost" title="Daten, Abdeckung, Messung">Daten</button>
-  <button id="btn-info" class="ghost" title="Was ist das?">?</button>
+  <button id="btn-ghost" class="tbtn pink" title="Ghost: ein Spiel, das es (noch) nicht gibt"><span class="l">+ Ghost</span><span class="s">+G</span></button>
+  <button id="btn-compass" class="tbtn" title="Himmelsrichtungen festlegen"><span class="l">Kompass</span><span class="s">✣</span></button>
+  <button id="btn-data" class="tbtn" title="Einstellungen, Daten, Abdeckung, Messung"><span class="l">Daten</span><span class="s">≡</span></button>
+  <button id="btn-info" class="tbtn" title="Was ist das?">?</button>
 </header>
 
+<nav id="trail" aria-label="Spur der Welten"><button id="trail-back" aria-label="Zurück zur vorigen Welt" disabled>←</button><div id="trail-list"></div></nav>
+
 <main id="stage" aria-label="Welt der Spiele">
+  <div id="halo1" class="halo" hidden></div>
+  <div id="halo0" class="halo" hidden></div>
   <div id="layer"></div>
+  <div id="signs"></div>
+  <button id="pole-n" class="pole n" hidden></button>
+  <button id="pole-e" class="pole e" hidden></button>
+  <button id="pole-s" class="pole s" hidden></button>
+  <button id="pole-w" class="pole w" hidden></button>
   <div id="weights" aria-live="polite"></div>
   <div class="zoom">
     <button id="z-in" aria-label="Hineinzoomen">+</button>
@@ -56,6 +67,9 @@
     </div>
     <p class="fine" id="data-stand"></p>
     <div class="row"><button type="button" id="btn-reload">Neu aus Wikidata laden</button></div>
+    <h3>Erkunden</h3>
+    <div class="row"><label class="check grow">Abenteuerlust <input type="range" id="opt-adv" min="0" max="100" step="1"></label><small id="adv-out" class="fine"></small></div>
+    <div class="row"><label class="check"><input type="checkbox" id="opt-float"> Schweben (Knoten bewegen sich ganz leicht)</label></div>
     <h3>Abdeckung in Wikidata</h3>
     <p class="fine">Anteil der geladenen Spiele, bei denen das Merkmal in Wikidata eingetragen ist. Fehlende Angaben zählen beim Vergleich nicht; hier setzt später das Anreichern an.</p>
     <div id="cov"></div>
@@ -67,10 +81,28 @@
   </form>
 </dialog>
 
+<dialog id="dlg-poles">
+  <form method="dialog" class="dlg">
+    <h2>Himmelsrichtungen</h2>
+    <p class="fine">Lege fest, wohin die Welt zieht. Nach Norden reisen heißt dann: mehr von dem, was dort steht. Die Zahl in Klammern sagt, wie viele Spiele das Merkmal haben.</p>
+    <div id="rose" class="rose"></div>
+    <div class="row end"><button type="button" id="cp-none">Alle frei</button><button value="close">Abbrechen</button><button id="cp-go" value="go" class="primary">Welt neu ausrichten</button></div>
+  </form>
+</dialog>
+
+<div id="vocab" hidden></div>
+
 <dialog id="dlg-info">
   <form method="dialog" class="dlg">
     <h2>Was ist das?</h2>
-    <p>Kubun ordnet Spiele räumlich nach Ähnlichkeit. Im Zentrum steht ein Spiel, ähnliche liegen nah, unähnliche weit weg. Tippe ein Spiel an, um zu sehen, warum es dort liegt. Ein Stern auf einem Merkmal formt die Welt um: Spiele mit diesem Merkmal rücken näher.</p>
+    <p>Kubun ordnet Spiele räumlich nach Ähnlichkeit. Im Zentrum steht ein Spiel, ähnliche liegen nah, unähnliche weit weg; die Höfe umschließen die sehr ähnlichen und die ähnlichen. Tippe ein Spiel an, um zu sehen, warum es dort liegt, zweimal antippen setzt es ins Zentrum.</p>
+    <ul>
+      <li><b>Sterne</b> auf einem Merkmal formen die Welt um: Spiele mit diesem Merkmal rücken näher.</li>
+      <li><b>Mutant:</b> ein Spiel, aber anders (etwa Portal 2, aber Fantasy). <b>Ghost:</b> ein Spiel, das es nicht gibt. Beide bleiben nur in deinem Browser.</li>
+      <li><b>Wegweiser</b> am Rand zeigen zu Abstechern: Spiele weit draußen, die mit dem Zentrum nur eine seltene Sache teilen.</li>
+      <li><b>Kompass:</b> lege Himmelsrichtungen fest, dann zieht die Welt in diese Richtungen.</li>
+      <li><b>Spur der Welten</b> oben: zurück zu jeder früheren Welt.</li>
+    </ul>
     <h3>Woher kommen Daten und Bilder?</h3>
     <ul>
       <li><b>Daten:</b> live aus <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (CC0), abgefragt von deinem Browser. Dieses Projekt speichert und verbreitet keine Daten.</li>
@@ -83,9 +115,9 @@
   </form>
 </dialog>
 
-<script src="core/kubun-core.js?v=3"></script>
-<script src="core/kubun-world.js?v=3"></script>
-<script src="src/wikidata.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="core/kubun-core.js?v=5"></script>
+<script src="core/kubun-world.js?v=5"></script>
+<script src="src/wikidata.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
