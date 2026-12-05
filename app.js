@@ -33,7 +33,7 @@ const propOf = k => SCHEMA.properties.find(p => p.key === k);
 boot();
 async function boot() {
   try {
-    SCHEMA = await (await fetch('schemas/spiele.json')).json();
+    SCHEMA = await (await fetch('schemas/spiele.json?v=3')).json();
     S.size = S.size || SCHEMA.wikidata.default_size;
     DATA = await getData(false);
     msg('Die Welt entsteht …', 1);
@@ -64,6 +64,9 @@ async function getData(force) {
 function start(data) {
   ITEMS = data.items.filter(it => it.title && !/^Q\d+$/.test(it.title));
   N = ITEMS.length;
+  // Remakes und Neuauflagen mit gleichem Titel: Jahr anhängen (Doom 1993 und Doom 2016)
+  const same = new Map(); for (const it of ITEMS) same.set(it.title, (same.get(it.title) || 0) + 1);
+  for (const it of ITEMS) if (same.get(it.title) > 1 && it.year && !it.title.endsWith(')')) it.title += ' (' + it.year + ')';
   byId = new Map(ITEMS.map(it => [it.id, it]));
   idx = new Map(ITEMS.map((it, i) => [it.id, i]));
   for (const it of ITEMS) SRC.set(it.id, KubunWikidata.imageSources(it));
@@ -298,7 +301,7 @@ function renderPanel() {
     const near = kb.neighbours(S.center, S.conds, { k: 10 });
     h += `<div class="sec"><h3>Am ähnlichsten${S.conds.length ? ' (mit deinen Gewichten)' : ''}</h3><ul class="near">` + near.map(r => {
       const s = PIC.get(r.item.id);
-      return `<li data-id="${esc(r.item.id)}"><span class="mini">${s ? `<img src="${esc(s.src)}" alt="" referrerpolicy="no-referrer">` : ''}</span>${esc(r.item.title)}<span class="pc">${pct(1 - kb.distanceSym(S.center, r.item).d)}</span></li>`;
+      return `<li data-id="${esc(r.item.id)}"><span class="mini">${s ? `<img src="${esc(s.src)}" alt="" referrerpolicy="no-referrer">` : ''}</span>${esc(r.item.title)}<span class="pc">${pct(1 - r.dist.d)}</span></li>`;
     }).join('') + '</ul></div>';
   }
   $('panel-body').innerHTML = h;
