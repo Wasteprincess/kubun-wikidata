@@ -26,7 +26,7 @@ Dieses Repo enthält **keine Daten und keine Bilder**.
 
 ## Ausprobieren
 
-- Live: `https://wasteprincess.github.io/kubun-wikidata/` (sobald das Repo öffentlich und GitHub Pages aktiv ist)
+- Live: https://wasteprincess.github.io/kubun-wikidata/ (erstes Laden etwa eine Minute, danach eine Woche aus dem Browser-Zwischenspeicher)
 - `?demo` lädt 32 Beispielspiele aus `tests/fixtures/demo.json` statt Wikidata (aus dem Gedächtnis, ungeprüft, nur für
   Tests und Vorführungen ohne Netz).
 - `?center=Q…` setzt das Zentrum auf ein Wikidata-Objekt.
@@ -73,8 +73,20 @@ vorn (0,304 gegen 0,334). Kern und Welt rechnen gleich; ohne den Schlüssel gilt
 **Seltenheitsgewicht bei Listen.** „Einzelspieler“ kommt fast überall vor und zählt durch ln(N/n) kaum noch; fehlt dem
 Kandidaten dafür „Mehrspieler“, wiegt das schwer (Spielmodus Portal 2 → Portal: δ = 0,96).
 
-**Erhalt der Reihenfolge (Beispieldaten, 32 Spiele, ohne Gewichte, mit Lückenregel):** Trefferquote 4 nächste 0,27,
-8 nächste 0,41, Spearman 0,27, keine Überlappungen. Messung mit echten Wikidata-Daten steht aus.
+**Erste Messung mit echten Daten (05.12.2026, 400 Spiele aus Wikidata, Zentrum Portal 2, Lückenregel κ = 0,5):**
+Trefferquote 4 nächste 0,51, 8 nächste 0,49, Spearman 0,51, keine Überlappungen; alle sichtbaren Knoten mit Steam-Bild.
+Nächste zu Portal 2: Portal, Left 4 Dead 2, Team Fortress 2, Half-Life 2: Episode One. Mit „Puzzle-Computerspiel ★★★“
+rücken World of Goo, Machinarium, 2048, Untitled Goose Game und Stray ans Zentrum (Trefferquote 8 bleibt 0,49).
+Zum Vergleich Beispieldaten (32 Spiele): Trefferquote 4 = 0,27, 8 = 0,41, Spearman 0,27.
+
+**Abdeckung in Wikidata (400 Spiele):** Genre, Spielmodus, Plattform, Jahr 100 %; Herkunftsland, Entwicklung, Publisher
+99 %; Eingabegerät 93 %; Reihe 86 %; PEGI 81 %; Engine 71 %; Musik 64 %; Handlungsort 64 %; Game Design 18 %;
+Spielmechanik 13 %; Thema 13 %. Spielmechanik und Thema sind für Game Design am interessantesten und am dünnsten: der
+erste Kandidat fürs Anreichern.
+
+**Laden:** Die Liste (alle Videospiele mit Steam-ID nach Sitelinks) braucht bei Wikidata etwa 20 Sekunden. Wikidata
+begrenzt die Rechenzeit je Nutzer und Minute; abgewiesene Anfragen erscheinen im Browser als Netzfehler. Der Lader
+wiederholt sie mit Pausen und lädt die Merkmale nacheinander.
 
 ## Anreichern (nächste Ausbaustufe)
 
